@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d3327">
+  <title>Program of Works</title>
+  <link rel="stylesheet" href="review.css?v=department-dashboard-v25">
+  <script src="api.js?v=attachment-preview-ui-v2" defer></script>
+  <script src="department.js?v=optimistic-attachment-removal" defer></script>
+</head>
+<body data-page="department">
+  <header class="site-header">
+    <div class="site-header-inner">
+      <div class="site-sidebar-brand">
+        <span class="site-logo-group">
+          <img src="montalban-seal.png?v=updated-montalban-logos" alt="">
+          <img src="montalban-gender-development.png?v=updated-montalban-logos" alt="">
+        </span>
+        <span class="site-brand-copy"><strong>Program of Works</strong></span>
+      </div>
+      <nav class="site-nav" aria-label="Department program pages">
+        <a href="index.html">
+          <svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8"/></svg>
+          <span>Add a program</span>
+        </a>
+        <a class="is-current" href="department.html" aria-current="page">
+          <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 2.5h7l4 4v11H5z"/><path d="M12 2.5v4h4M8 10h5M8 13h5"/></svg>
+          <span>Program of Works</span>
+        </a>
+        <a href="calendar.html">
+          <svg aria-hidden="true" viewBox="0 0 20 20"><rect x="3" y="4.5" width="14" height="13" rx="2"/><path d="M6.5 2.5v4M13.5 2.5v4M3 8h14M6.5 11h.01M10 11h.01M13.5 11h.01M6.5 14h.01M10 14h.01"/></svg>
+          <span>Calendar</span>
+        </a>
+      </nav>
+      <div class="site-sidebar-footer">
+        <button class="site-logout" id="logout-button" type="button">
+          <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M8 4H4v12h4M10 7l3 3-3 3M13 10H7"/></svg>
+          <span>Log out</span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="site-width site-main">
+    <section class="page-lead">
+      <div>
+        <span class="site-eyebrow">Department submissions</span>
+        <h1>Program of Works</h1>
+        <p>View your department's submissions, review decisions, and correction requests.</p>
+      </div>
+      <div class="pending-summary">
+        <span>Department</span>
+        <strong class="status-badge" id="current-department"></strong>
+      </div>
+    </section>
+    <section class="site-content" aria-label="Department programs and events">
+      <div class="department-status-tabs" role="tablist" aria-label="Submission status">
+        <button class="status-heading-button" type="button" role="tab" id="approved-tab" data-status-section="approved-list" aria-controls="approved-list" aria-selected="false" tabindex="-1">
+          Approved <span class="status-tab-count" id="approved-tab-count">0</span>
+        </button>
+        <button class="status-heading-button is-active" type="button" role="tab" id="pending-tab" data-status-section="pending-list" aria-controls="pending-list" aria-selected="true" tabindex="0">
+          Pending <span class="status-tab-count" id="pending-tab-count">0</span>
+        </button>
+        <button class="status-heading-button" type="button" role="tab" id="declined-tab" data-status-section="declined-list" aria-controls="declined-list" aria-selected="false" tabindex="-1">
+          Declined <span class="status-tab-count" id="declined-tab-count">0</span>
+        </button>
+      </div>
+      <div class="department-status-grid">
+        <section class="status-section" role="tabpanel" aria-labelledby="pending-tab">
+          <ul class="entry-list" id="pending-list"></ul>
+        </section>
+        <section class="status-section" role="tabpanel" aria-labelledby="approved-tab" hidden>
+          <ul class="entry-list" id="approved-list"></ul>
+        </section>
+        <section class="status-section" role="tabpanel" aria-labelledby="declined-tab" hidden>
+          <p class="status-guidance">Declined submissions include feedback from the admin. Correct and resubmit them for review.</p>
+          <ul class="entry-list" id="declined-list"></ul>
+        </section>
+      </div>
+      <p class="status" id="department-status" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+</body>
+</html>

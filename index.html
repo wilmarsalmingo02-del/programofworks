@@ -1,0 +1,1022 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d3327">
+  <title>Sign in | Program of Works</title>
+  <link rel="preload" as="image" href="sign-in-background.png?v=blue-sky-background">
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Segoe UI", Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+      color: #20243a;
+      background: #f6f7f3;
+      font-synthesis: none;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      background: #f6f7f3;
+    }
+    .portal-shell {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: transparent;
+    }
+    .portal-shell:not(.dashboard-mode) {
+      position: relative;
+      overflow: hidden;
+    }
+    .portal-shell:not(.dashboard-mode)::before {
+      content: "";
+      position: absolute;
+      inset: -5vh -4vw;
+      z-index: 0;
+      background-image:
+        linear-gradient(90deg, rgba(23, 46, 102, .10), transparent 28%, transparent 72%, rgba(74, 38, 130, .10)),
+        linear-gradient(180deg, rgba(255,255,255,.08), transparent 35%, rgba(60,35,150,.10)),
+        radial-gradient(circle at var(--light-x, 50%) var(--light-y, 45%), rgba(255,255,255,.2), transparent 38%),
+        url("sign-in-background.png?v=blue-sky-background");
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      transform: scale(1.02);
+      pointer-events: none;
+    }
+    .portal-shell.dashboard-mode { display: block; padding: 0; background: #f4f7f4; }
+    .portal-shell.dashboard-mode .card {
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      padding: 0 28px 56px 292px;
+      background: transparent;
+      box-shadow: none;
+    }
+    .portal-shell.dashboard-mode .brand-logos {
+      position: fixed;
+      z-index: 21;
+      top: 0;
+      left: 0;
+      width: 260px;
+      min-height: 132px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+      margin: 0;
+      padding: 10px 17px 20px;
+      border-bottom: 1px solid rgba(255,255,255,.2);
+      background: #124a37;
+    }
+    .portal-shell.dashboard-mode .dashboard-logo-group {
+      display: flex;
+      gap: 9px;
+    }
+    .portal-shell.dashboard-mode .brand-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 9px;
+      padding: 4px;
+      background: #fff;
+      filter: none;
+    }
+    .portal-shell.dashboard-mode .dashboard-brand-copy {
+      display: block;
+      color: #fff;
+      text-align: left;
+    }
+    .portal-shell.dashboard-mode .dashboard-brand-copy strong,
+    .portal-shell.dashboard-mode .dashboard-brand-copy small {
+      display: block;
+    }
+    .portal-shell.dashboard-mode .dashboard-brand-copy strong {
+      font-size: 1.12rem;
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: -.02em;
+    }
+    .portal-shell.dashboard-mode .dashboard-brand-copy small {
+      margin-top: 4px;
+      color: rgba(255,255,255,.72);
+      font-size: .72rem;
+      letter-spacing: .02em;
+    }
+    .portal-shell.dashboard-mode .dashboard-header {
+      position: fixed;
+      z-index: 20;
+      inset: 0 auto 0 0;
+      width: 260px;
+      min-height: 100vh;
+      align-items: stretch;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 20px;
+      margin: 0;
+      padding: 148px 14px 16px;
+      border: 0;
+      background: #124a37;
+      color: #fff;
+    }
+    .portal-shell.dashboard-mode .dashboard-header h1 {
+      color: #fff;
+      font-family: inherit;
+      font-size: 1rem;
+      letter-spacing: 0;
+    }
+    .portal-shell.dashboard-mode .header-actions {
+      flex: 1;
+      align-items: stretch;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .portal-shell.dashboard-mode .secondary-button {
+      min-height: 46px;
+      display: flex;
+      align-items: center;
+      border: 0;
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: transparent;
+      color: rgba(255,255,255,.84);
+      text-align: left;
+      box-shadow: none;
+      transition: color 320ms ease, background-color 320ms ease, border-color 320ms ease, box-shadow 320ms ease;
+    }
+    .portal-shell.dashboard-mode .secondary-button:hover,
+    .portal-shell.dashboard-mode .secondary-button:focus-visible {
+      background: rgba(0,0,0,.18);
+      color: #fff;
+      text-decoration: none;
+    }
+    .portal-shell.dashboard-mode .secondary-button.is-current {
+      background: rgba(0,0,0,.18);
+      color: #fff;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 5px 12px rgba(0,39,130,.16);
+    }
+    .portal-shell.dashboard-mode .logout {
+      width: 100%;
+      min-height: 44px;
+      margin-top: auto;
+      border-top: 1px solid rgba(255,255,255,.2);
+      padding: 16px 12px 8px;
+      color: rgba(255,255,255,.84);
+      text-align: left;
+    }
+    .portal-shell.dashboard-mode .logout:hover {
+      color: #fff;
+    }
+    .portal-shell.dashboard-mode #admin-dashboard,
+    .portal-shell.dashboard-mode #program-form {
+      width: min(900px, 100%);
+      max-width: none;
+      margin: 28px 0 0;
+      border: 1px solid #e1e8e2;
+      border-radius: 10px;
+      padding: 28px;
+      background: #fff;
+      box-shadow: 0 2px 3px rgba(255,255,255,.9) inset, 0 6px 0 #e1e8e2, 0 18px 34px rgba(30,66,47,.12);
+    }
+    .portal-shell.dashboard-mode #program-form {
+      width: min(1040px, 100%);
+      margin: 28px auto 0;
+      padding: 32px;
+    }
+    .portal-shell.dashboard-mode .entry-department { color: #6b7971; }
+    .portal-shell.dashboard-mode .status { text-align: left; }
+    @media (max-width: 760px) {
+      .portal-shell.dashboard-mode .card {
+        padding: 0 16px 32px;
+      }
+      .portal-shell.dashboard-mode .brand-logos {
+        position: static;
+        width: 100%;
+        min-height: 0;
+        display: grid;
+        grid-template-columns: auto 1fr;
+        align-items: center;
+        gap: 10px;
+        border: 0;
+        padding: 0;
+        background: transparent;
+      }
+      .portal-shell.dashboard-mode .dashboard-logo-group {
+        gap: 8px;
+      }
+      .portal-shell.dashboard-mode .brand-logo {
+        width: 34px;
+        height: 34px;
+      }
+      .portal-shell.dashboard-mode .dashboard-brand-copy {
+        color: #20372d;
+        text-align: left;
+      }
+      .portal-shell.dashboard-mode .dashboard-brand-copy strong {
+        font-size: .82rem;
+      }
+      .portal-shell.dashboard-mode .dashboard-brand-copy small {
+        font-size: .61rem;
+      }
+      .portal-shell.dashboard-mode .dashboard-header {
+        position: static;
+        width: auto;
+        min-height: 0;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+        padding: 12px 0;
+        background: transparent;
+        color: #20372d;
+      }
+      .portal-shell.dashboard-mode .dashboard-header h1 {
+        color: #20372d;
+      }
+      .portal-shell.dashboard-mode .header-actions {
+        flex: 0 0 auto;
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+      .portal-shell.dashboard-mode .secondary-button {
+        width: auto;
+        min-height: 42px;
+        border: 1px solid #dce5de;
+        background: #fff;
+        color: #126744;
+      }
+      .portal-shell.dashboard-mode .secondary-button.is-current {
+        border-color: #126744;
+        background: #edf4ef;
+        color: #126744;
+        box-shadow: none;
+      }
+      .portal-shell.dashboard-mode .logout {
+        width: auto;
+        min-height: 42px;
+        margin-top: 0;
+        border: 0;
+        padding: 8px;
+        color: #52635a;
+      }
+      .portal-shell.dashboard-mode #admin-dashboard,
+      .portal-shell.dashboard-mode #program-form {
+        width: 100%;
+        margin-top: 20px;
+      }
+    }
+    .card {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 380px);
+      padding: 28px 28px 30px;
+      border: 1px solid rgba(255,255,255,.95);
+      border-radius: 22px;
+      background: rgba(255,255,255,.96);
+      box-shadow: 0 12px 32px rgba(32, 55, 45, 0.12);
+      transition: box-shadow 180ms ease;
+    }
+    .portal-shell:not(.dashboard-mode) .card:hover {
+      box-shadow: 0 16px 38px rgba(32, 55, 45, 0.16);
+    }
+    .card.dashboard-open { width: min(100%, 560px); }
+    .brand-logos {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .brand-logo {
+      width: 76px;
+      height: 76px;
+      object-fit: contain;
+    }
+    .dashboard-brand-copy { display: none; }
+    h1 {
+      margin: 0;
+      color: #20372d;
+      font-size: clamp(1.85rem, 5vw, 2.25rem);
+      letter-spacing: -.025em;
+      line-height: 1.1;
+    }
+    .intro {
+      margin: 8px 0 20px;
+      color: #74788d;
+      font-size: 1rem;
+      line-height: 1.55;
+    }
+    .field { margin-bottom: 19px; }
+    .field-hint {
+      margin: 8px 0 0;
+      color: #74788d;
+      font-size: .8rem;
+      line-height: 1.45;
+    }
+    .selected-attachments {
+      display: grid;
+      gap: 8px;
+      margin: 12px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .selected-attachment {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border: 1px solid #e3e5ee;
+      border-radius: 8px;
+      padding: 9px 12px;
+      background: #fff;
+      font-size: .84rem;
+    }
+    .selected-attachment-name {
+      min-width: 0;
+      color: #4c5064;
+      overflow-wrap: anywhere;
+    }
+    .remove-attachment {
+      flex: 0 0 auto;
+      border: 0;
+      padding: 6px;
+      background: transparent;
+      color: #a13f3f;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 700;
+    }
+    .selected-attachments-empty {
+      margin: 10px 0 0;
+      color: #74788d;
+      font-size: .82rem;
+    }
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 1rem;
+      font-weight: 750;
+    }
+    input, select, textarea {
+      width: 100%;
+      min-height: 52px;
+      padding: 0 14px;
+      border: 1px solid #dfe1eb;
+      border-radius: 9px;
+      outline: none;
+      background: #fff;
+      color: #20243a;
+      font: inherit;
+      font-size: 1rem;
+      box-shadow: inset 0 2px 5px rgba(45,50,86,.06), 0 1px 0 #fff;
+    }
+    input::placeholder { color: #a0a3b2; }
+    input:focus, select:focus, textarea:focus {
+      border-color: #16835a;
+      box-shadow: 0 0 0 3px rgba(22, 131, 90, 0.14);
+    }
+    .password-wrap { position: relative; }
+    .password-wrap input { padding-right: 68px; }
+    .toggle-password {
+      position: absolute;
+      top: 50%;
+      right: 12px;
+      border: 0;
+      padding: 6px;
+      transform: translateY(-50%);
+      background: transparent;
+      color: #126744;
+      cursor: pointer;
+      font: inherit;
+      font-size: .95rem;
+      font-weight: 750;
+    }
+    .options {
+      display: flex;
+      justify-content: flex-end;
+      margin: 3px 0 24px;
+      font-size: .95rem;
+    }
+    a {
+      color: #126744;
+      font-weight: 650;
+      text-decoration: none;
+    }
+    a:hover { text-decoration: underline; }
+    .submit {
+      width: 100%;
+      min-height: 54px;
+      border: 0;
+      border-radius: 9px;
+      background: #126744;
+      color: #fff;
+      cursor: pointer;
+      font: inherit;
+      font-size: 1.05rem;
+      font-weight: 800;
+      box-shadow: 0 3px 0 #0d4f34, 0 8px 16px rgba(18,103,68,.16);
+      transition: transform 150ms ease, box-shadow 150ms ease, background 150ms ease;
+    }
+    .submit:hover {
+      transform: translateY(-2px);
+      background: #0f563b;
+      box-shadow: 0 5px 0 #0d4f34, 0 12px 20px rgba(18,103,68,.2);
+    }
+    .submit:active { transform: translateY(2px); box-shadow: 0 1px 0 #0d4f34, 0 4px 8px rgba(18,103,68,.16); }
+    .signup {
+      margin: 24px 0 0;
+      color: #74788d;
+      font-size: .88rem;
+      text-align: center;
+    }
+    .back {
+      display: inline-block;
+      margin-bottom: 18px;
+      border: 0;
+      padding: 0;
+      background: transparent;
+      color: #74788d;
+      cursor: pointer;
+      font: inherit;
+      font-size: .88rem;
+    }
+    .status {
+      min-height: 20px;
+      margin: 16px 0 0;
+      color: #4c7a71;
+      font-size: .86rem;
+      text-align: center;
+    }
+    .status.error { color: #a13f3f; }
+    .dashboard-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .header-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
+    .secondary-button {
+      min-height: 48px;
+      border: 1px solid #dedfeb;
+      border-radius: 8px;
+      padding: 8px 11px;
+      background: #fff;
+      color: #126744;
+      font-size: 1rem;
+      font-weight: 800;
+    }
+    .logout {
+      border: 0;
+      padding: 8px;
+      background: transparent;
+      color: #74788d;
+      cursor: pointer;
+      font: inherit;
+      font-size: .85rem;
+      font-weight: 650;
+    }
+    .entry-department { color: #74788d; font-size: .82rem; }
+    .portal-shell.dashboard-mode {
+      background:
+        radial-gradient(ellipse at 82% 4%, rgba(108, 169, 125, .1), transparent 28%),
+        #f3f6f3;
+    }
+    .portal-shell.dashboard-mode .brand-logos,
+    .portal-shell.dashboard-mode .dashboard-header {
+      background: linear-gradient(180deg, #123f30, #0d3327);
+    }
+    .portal-shell.dashboard-mode .dashboard-header {
+      box-shadow: 8px 0 28px rgba(13, 51, 39, .14);
+    }
+    .portal-shell.dashboard-mode .brand-logos {
+      border-bottom-color: rgba(255,255,255,.16);
+    }
+    .portal-shell.dashboard-mode .secondary-button.is-current {
+      position: relative;
+      background: rgba(255,255,255,.14);
+      box-shadow: inset 3px 0 #b9e2c2;
+      color: #fff;
+    }
+    .portal-shell.dashboard-mode .secondary-button:hover,
+    .portal-shell.dashboard-mode .secondary-button:focus-visible {
+      background: rgba(255,255,255,.1);
+    }
+    .portal-shell.dashboard-mode #program-form {
+      border-color: #e0e8e1;
+      border-radius: 22px;
+      padding: 36px;
+      background:
+        radial-gradient(ellipse at 96% 0%, rgba(117,174,133,.1), transparent 36%),
+        #fff;
+      box-shadow: 0 16px 38px rgba(32,55,45,.07);
+    }
+    .dashboard-form-heading {
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #e6ece6;
+    }
+    .dashboard-form-eyebrow {
+      display: inline-block;
+      color: #347653;
+      font-size: .74rem;
+      font-weight: 850;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .dashboard-form-heading h1 {
+      margin-top: 8px;
+      font-size: clamp(1.9rem, 3vw, 2.45rem);
+      letter-spacing: -.04em;
+    }
+    .dashboard-form-heading p {
+      margin: 8px 0 0;
+      color: #68786d;
+      font-size: .96rem;
+      line-height: 1.55;
+    }
+    .portal-shell.dashboard-mode #program-form .entry-department {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid #e2ebe3;
+      border-radius: 999px;
+      margin: 0 0 24px;
+      padding: 8px 12px;
+      background: #f7faf7;
+      color: #607367;
+      font-size: .82rem;
+    }
+    .portal-shell.dashboard-mode #program-form .field {
+      margin-bottom: 20px;
+    }
+    .portal-shell.dashboard-mode #program-form label {
+      color: #344b3d;
+      font-size: .9rem;
+      font-weight: 800;
+    }
+    .portal-shell.dashboard-mode #program-form input,
+    .portal-shell.dashboard-mode #program-form select {
+      border-color: #dce6dd;
+      border-radius: 10px;
+      box-shadow: none;
+    }
+    .portal-shell.dashboard-mode #program-form input:focus,
+    .portal-shell.dashboard-mode #program-form select:focus {
+      border-color: #57936a;
+      box-shadow: 0 0 0 3px rgba(87,147,106,.16);
+    }
+    .portal-shell.dashboard-mode #program-attachments {
+      height: auto;
+      min-height: 54px;
+      padding: 8px 10px;
+      background: #f9fbf9;
+      color: #52635a;
+      font-size: .88rem;
+    }
+    .portal-shell.dashboard-mode #program-attachments::file-selector-button {
+      min-height: 36px;
+      margin-right: 12px;
+      border: 1px solid #d8e6da;
+      border-radius: 8px;
+      padding: 0 12px;
+      background: #edf5ee;
+      color: #176444;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 750;
+    }
+    .portal-shell.dashboard-mode .field-hint {
+      color: #68786d;
+      font-size: .82rem;
+    }
+    .portal-shell.dashboard-mode .selected-attachment {
+      border-color: #e1e9e2;
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #fbfdfb;
+    }
+    .portal-shell.dashboard-mode .remove-attachment {
+      border-radius: 7px;
+    }
+    .portal-shell.dashboard-mode .remove-attachment:hover {
+      background: #fff1ef;
+    }
+    .portal-shell.dashboard-mode #program-form .submit {
+      min-height: 52px;
+      border-radius: 10px;
+      background: #176444;
+      box-shadow: 0 6px 14px rgba(23,100,68,.16);
+    }
+    .portal-shell.dashboard-mode #program-form .submit:hover {
+      background: #125637;
+      box-shadow: 0 9px 18px rgba(23,100,68,.2);
+    }
+    .portal-shell.dashboard-mode #data-status {
+      width: min(1040px, 100%);
+      margin: 14px auto 0;
+      color: #607367;
+      text-align: left;
+    }
+    @media (max-width: 760px) {
+      .portal-shell.dashboard-mode .brand-logos,
+      .portal-shell.dashboard-mode .dashboard-header {
+        background: transparent;
+        box-shadow: none;
+      }
+      .portal-shell.dashboard-mode .brand-logos {
+        border: 0;
+      }
+      .portal-shell.dashboard-mode .secondary-button.is-current {
+        border-color: #176444;
+        background: #eaf5ec;
+        box-shadow: none;
+        color: #176444;
+      }
+    }
+    @media (max-width: 480px) {
+      .card { padding: 32px 24px; }
+      .brand-logo { width: 72px; height: 72px; }
+      .portal-shell.dashboard-mode .card { width: 100%; }
+      .portal-shell.dashboard-mode #admin-dashboard,
+      .portal-shell.dashboard-mode #program-form { padding: 20px 16px; }
+      .portal-shell.dashboard-mode #program-form {
+        border-radius: 18px;
+        padding: 24px 20px;
+      }
+      .portal-shell.dashboard-mode #data-status { width: 100%; }
+      .portal-shell.dashboard-mode .dashboard-header {
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: center;
+        padding: 16px 0;
+      }
+    }
+    .portal-shell:not(.dashboard-mode) {
+      padding: clamp(18px, 4vw, 42px);
+      background:
+        radial-gradient(ellipse at 12% 10%, rgba(35, 112, 73, .1), transparent 34%),
+        radial-gradient(ellipse at 90% 92%, rgba(108, 169, 125, .13), transparent 34%),
+        #f2f6f2;
+    }
+    .portal-shell:not(.dashboard-mode)::before {
+      background-image:
+        linear-gradient(135deg, rgba(13, 51, 39, .66), rgba(13, 51, 39, .22)),
+        radial-gradient(circle at var(--light-x, 50%) var(--light-y, 45%), rgba(255,255,255,.2), transparent 38%),
+        url("sign-in-background.png?v=blue-sky-background");
+    }
+    .portal-shell:not(.dashboard-mode) .card {
+      width: min(100%, 500px);
+      border: 1px solid #dfe8e1;
+      border-top: 5px solid #176444;
+      border-radius: 22px;
+      padding: 34px 38px 36px;
+      background: rgba(255, 255, 255, .98);
+      box-shadow: 0 18px 46px rgba(20, 57, 39, .16);
+    }
+    .portal-shell:not(.dashboard-mode) .brand-logos {
+      justify-content: flex-start;
+      gap: 14px;
+      margin-bottom: 30px;
+    }
+    .portal-shell:not(.dashboard-mode) .brand-logo {
+      width: 54px;
+      height: 54px;
+      border: 1px solid #e6ece7;
+      border-radius: 12px;
+      padding: 5px;
+      background: #fff;
+    }
+    .portal-shell:not(.dashboard-mode) .dashboard-brand-copy {
+      display: block;
+      color: #20372d;
+      text-align: left;
+    }
+    .portal-shell:not(.dashboard-mode) .dashboard-brand-copy strong,
+    .portal-shell:not(.dashboard-mode) .dashboard-brand-copy small {
+      display: block;
+    }
+    .portal-shell:not(.dashboard-mode) .dashboard-brand-copy strong {
+      font-size: 1.08rem;
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: -.02em;
+    }
+    .portal-shell:not(.dashboard-mode) .dashboard-brand-copy small {
+      margin-top: 4px;
+      color: #718078;
+      font-size: .72rem;
+      letter-spacing: .06em;
+    }
+    .auth-eyebrow {
+      display: inline-block;
+      margin-bottom: 9px;
+      color: #347653;
+      font-size: .72rem;
+      font-weight: 850;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .portal-shell:not(.dashboard-mode) h1 {
+      color: #20372d;
+      font-size: clamp(1.9rem, 5vw, 2.25rem);
+      letter-spacing: -.04em;
+    }
+    .portal-shell:not(.dashboard-mode) .intro {
+      margin: 10px 0 22px;
+      color: #68786d;
+    }
+    .portal-shell:not(.dashboard-mode) label {
+      color: #344b3d;
+      font-size: .9rem;
+      font-weight: 800;
+    }
+    .portal-shell:not(.dashboard-mode) input,
+    .portal-shell:not(.dashboard-mode) select {
+      min-height: 50px;
+      border-color: #dce6dd;
+      border-radius: 10px;
+      box-shadow: none;
+    }
+    .portal-shell:not(.dashboard-mode) input:focus,
+    .portal-shell:not(.dashboard-mode) select:focus {
+      border-color: #57936a;
+      box-shadow: 0 0 0 3px rgba(87, 147, 106, .16);
+    }
+    .portal-shell:not(.dashboard-mode) .submit {
+      min-height: 52px;
+      border-radius: 10px;
+      background: #176444;
+      box-shadow: 0 6px 14px rgba(23, 100, 68, .16);
+    }
+    .portal-shell:not(.dashboard-mode) .submit:hover {
+      background: #125637;
+      box-shadow: 0 9px 18px rgba(23, 100, 68, .2);
+    }
+    .portal-shell:not(.dashboard-mode) .toggle-password,
+    .portal-shell:not(.dashboard-mode) .back {
+      border-radius: 7px;
+    }
+    .portal-shell:not(.dashboard-mode) .back {
+      display: block;
+      margin-bottom: 16px;
+    }
+    .portal-shell:not(.dashboard-mode) .toggle-password:focus-visible,
+    .portal-shell:not(.dashboard-mode) .back:focus-visible,
+    .portal-shell:not(.dashboard-mode) a:focus-visible,
+    .portal-shell:not(.dashboard-mode) .submit:focus-visible,
+    .portal-shell.dashboard-mode .logout:focus-visible {
+      outline: 3px solid #57936a;
+      outline-offset: 3px;
+    }
+    .portal-shell.dashboard-mode .logout:disabled {
+      cursor: wait;
+      opacity: .65;
+    }
+    .portal-shell.dashboard-mode .logout:hover {
+      background: rgba(255, 255, 255, .1);
+    }
+    .view.view-enter,
+    .portal-shell.dashboard-mode #program-form:not([hidden]),
+    .portal-shell.dashboard-mode #admin-dashboard:not([hidden]) {
+      animation: portal-section-slide-in 300ms cubic-bezier(.2, .8, .2, 1) both;
+    }
+    @keyframes portal-section-slide-in {
+      from {
+        opacity: 0;
+        transform: translateX(22px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+    @media (max-width: 520px) {
+      .portal-shell:not(.dashboard-mode) {
+        padding: 16px;
+      }
+      .portal-shell:not(.dashboard-mode) .card {
+        padding: 28px 22px;
+      }
+      .portal-shell:not(.dashboard-mode) .brand-logos {
+        gap: 10px;
+        margin-bottom: 25px;
+      }
+      .portal-shell:not(.dashboard-mode) .brand-logo {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+      }
+      .portal-shell:not(.dashboard-mode) .dashboard-brand-copy strong {
+        font-size: .84rem;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .view.view-enter {
+        animation: none;
+      }
+      .portal-shell.dashboard-mode .secondary-button {
+        transition-duration: 0.01ms;
+      }
+      .portal-shell.dashboard-mode #program-form:not([hidden]),
+      .portal-shell.dashboard-mode #admin-dashboard:not([hidden]) {
+        animation: none;
+      }
+      .portal-shell:not(.dashboard-mode)::before {
+        transform: none;
+        transition: none;
+      }
+      .card,
+      .portal-shell:not(.dashboard-mode) .card:hover,
+      .submit,
+      .submit:hover,
+      .submit:active {
+        transform: none;
+        transition-duration: 0.01ms;
+      }
+    }
+  </style>
+</head>
+<body data-page="home">
+  <div class="portal-shell" id="portal-shell">
+  <main class="card">
+    <div class="brand-logos">
+      <span class="dashboard-logo-group">
+        <img class="brand-logo" src="montalban-seal.png?v=updated-montalban-logos" alt="Bayan ng Montalban seal">
+        <img class="brand-logo" src="montalban-gender-development.png?v=updated-montalban-logos" alt="Montalban Gender and Development logo">
+      </span>
+      <span class="dashboard-brand-copy"><strong>Program of Works</strong></span>
+    </div>
+
+    <section class="view" id="sign-in-view">
+      <span class="auth-eyebrow">Secure account access</span>
+      <h1>Welcome back</h1>
+      <p class="intro">Sign in to your account to continue.</p>
+      <p class="status" id="sign-in-status" role="status" aria-live="polite"></p>
+      <form id="sign-in-form">
+        <div class="field">
+          <label for="username">Username</label>
+          <input id="username" name="username" type="text" autocomplete="username" placeholder="Enter your username" required>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="password-wrap">
+            <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+            <button class="toggle-password" type="button" aria-controls="password" aria-pressed="false">Show</button>
+          </div>
+        </div>
+        <div class="options"><a href="#" data-view="forgot-view">Forgot password?</a></div>
+        <button class="submit" type="submit">Sign in</button>
+      </form>
+      <p class="signup">Don't have an account? <a href="#" data-view="create-view">Create account</a></p>
+    </section>
+
+    <section class="view" id="create-view" hidden>
+      <button class="back" type="button" data-view="sign-in-view">&larr; Back to sign in</button>
+      <span class="auth-eyebrow">Department registration</span>
+      <h1>Create account</h1>
+      <p class="intro">Set up your account in a few seconds.</p>
+      <form id="create-form">
+        <div class="field">
+          <label for="create-username">Username</label>
+          <input id="create-username" name="username" type="text" autocomplete="username" placeholder="Choose a username" required>
+        </div>
+        <div class="field">
+          <label for="create-department">Department</label>
+          <select id="create-department" name="department" required>
+            <option value="" selected disabled>Select a department</option>
+            <option value="MSWDO">MSWDO</option><option value="MHO">MHO</option><option value="MGADO">MGADO</option>
+            <option value="HPDO">HPDO</option><option value="MITO">MITO</option><option value="OMM">OMM</option>
+            <option value="MTLVESDC">MTLVESDC</option><option value="MPDO">MPDO</option><option value="PESO">PESO</option>
+            <option value="MDRRMO">MDRRMO</option><option value="POPCOM">POPCOM</option><option value="OSCA">OSCA</option>
+            <option value="LYDO">LYDO</option><option value="MTO">MTO</option><option value="HRMO">HRMO</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="create-email">Email address</label>
+          <input id="create-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required>
+        </div>
+        <div class="field">
+          <label for="create-password">Password</label>
+          <input id="create-password" name="password" type="password" autocomplete="new-password" placeholder="At least 6 characters" minlength="6" required>
+        </div>
+        <button class="submit" type="submit">Create account</button>
+      </form>
+      <p class="status" id="create-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="view" id="forgot-view" hidden>
+      <button class="back" type="button" data-view="sign-in-view">&larr; Back to sign in</button>
+      <span class="auth-eyebrow">Account recovery</span>
+      <h1>Reset password</h1>
+      <p class="intro">Enter the email address registered to your account.</p>
+      <form id="forgot-form">
+        <div class="field">
+          <label for="forgot-email">Registered email address</label>
+          <input id="forgot-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required>
+        </div>
+        <button class="submit" type="submit">Send reset link</button>
+      </form>
+      <p class="status" id="forgot-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="view" id="reset-view" hidden>
+      <span class="auth-eyebrow">Secure account update</span>
+      <h1>Choose a new password</h1>
+      <p class="intro">Reset links expire after 20 minutes and can only be used once.</p>
+      <form id="reset-form">
+        <div class="field"><label for="reset-new-password">New password</label><input id="reset-new-password" name="password" type="password" autocomplete="new-password" minlength="6" required></div>
+        <div class="field"><label for="reset-confirm-password">Confirm new password</label><input id="reset-confirm-password" name="confirm-password" type="password" autocomplete="new-password" minlength="6" required></div>
+        <button class="submit" type="submit">Reset password</button>
+      </form>
+      <p class="status" id="reset-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="view" id="dashboard-view" hidden>
+      <div class="dashboard-header">
+        <div class="header-actions">
+          <a class="secondary-button is-current" id="add-program-home-link" href="#program-form" hidden>Add a program</a>
+          <a class="secondary-button" id="admin-review-link" href="review.html" hidden>Admin review</a>
+          <a class="secondary-button" id="reviewed-link" href="reviewed.html" hidden>Program of Works</a>
+          <a class="secondary-button" id="department-status-link" href="department.html" hidden>Program of Works</a>
+          <a class="secondary-button" id="calendar-link" href="calendar.html" hidden>Calendar</a>
+          <button class="logout" id="logout-button" type="button" hidden>Log out</button>
+        </div>
+      </div>
+      <div id="admin-dashboard" hidden>
+        <p class="intro">Use Admin review to decide pending submissions.</p>
+        <form id="admin-program-form">
+          <div class="field"><label for="admin-program-department">Department</label><select id="admin-program-department" name="department" required><option value="" selected disabled>Loading departments...</option></select></div>
+          <div class="field"><label for="admin-program-type">Program</label><select id="admin-program-type" name="type" required><option value="" selected disabled>Select a type</option><option value="Program">Program</option><option value="Meeting">Meeting</option><option value="Benchmarking">Benchmarking</option></select></div>
+          <div class="field"><label for="admin-program-date">Date</label><input id="admin-program-date" name="date" type="date" required></div>
+          <div class="field"><label for="admin-program-name">Name</label><input id="admin-program-name" name="name" type="text" maxlength="200" placeholder="Enter Program" required></div>
+          <button class="submit" type="submit">Create for department</button>
+        </form>
+        <p class="status" id="admin-program-status" role="status" aria-live="polite"></p>
+        <form id="admin-email-form">
+          <div class="field"><label for="admin-email">Admin recovery email</label><input id="admin-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="Enter an email you can access" required></div>
+          <button class="submit" type="submit">Save recovery email</button>
+        </form>
+        <p class="status" id="admin-email-status" role="status" aria-live="polite"></p>
+      </div>
+      <form id="program-form" hidden>
+        <div class="dashboard-form-heading">
+          <span class="dashboard-form-eyebrow">New submission</span>
+          <h1>Add a program</h1>
+          <p>Share an upcoming program with your department.</p>
+        </div>
+        <p class="entry-department">Signed in as <strong id="current-department"></strong> Department</p>
+        <div class="field"><label for="program-type">Program</label><select id="program-type" name="type" required><option value="" selected disabled>Select a type</option><option value="Program">Program</option><option value="Meeting">Meeting</option><option value="Benchmarking">Benchmarking</option></select></div>
+        <div class="field"><label for="event-date">Date of the Program</label><input id="event-date" name="date" type="date" required></div>
+        <div class="field"><label for="program-name">Name</label><input id="program-name" name="name" type="text" placeholder="Enter Program" required></div>
+        <div class="field">
+          <label for="program-attachments">Add attachments (optional)</label>
+          <input id="program-attachments" name="attachments" type="file" multiple accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/jpeg,image/png">
+          <p class="field-hint">PDF, Word, JPG, or PNG. Add files in multiple batches, or remove any before submitting. Uploads depend on available server storage.</p>
+          <p class="selected-attachments-empty" id="attachments-empty">No files added.</p>
+          <ul class="selected-attachments" id="selected-attachments" aria-label="Selected attachments" aria-live="polite" hidden></ul>
+        </div>
+        <button class="submit" type="submit">Submit</button>
+      </form>
+    </section>
+    <p class="status" id="data-status" role="status" aria-live="polite"></p>
+  </main>
+  </div>
+  <script src="api.js?v=attachments-no-count-limit" defer></script>
+  <script src="home.js?v=admin-submission-alert" defer></script>
+  <script>
+    const signInScene = document.getElementById("portal-shell");
+    const hasReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const hasFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+    if (signInScene && hasFinePointer && !hasReducedMotion) {
+      signInScene.addEventListener("pointermove", (event) => {
+        const bounds = signInScene.getBoundingClientRect();
+        const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+        const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+
+        signInScene.style.setProperty("--scene-rotate-x", `${(-y * 5).toFixed(2)}deg`);
+        signInScene.style.setProperty("--scene-rotate-y", `${(x * 5).toFixed(2)}deg`);
+        signInScene.style.setProperty("--scene-x", `${(-x * 12).toFixed(1)}px`);
+        signInScene.style.setProperty("--scene-y", `${(-y * 8).toFixed(1)}px`);
+        signInScene.style.setProperty("--light-x", `${((x + 0.5) * 100).toFixed(1)}%`);
+        signInScene.style.setProperty("--light-y", `${((y + 0.5) * 100).toFixed(1)}%`);
+      });
+
+      signInScene.addEventListener("pointerleave", () => {
+        signInScene.style.removeProperty("--scene-rotate-x");
+        signInScene.style.removeProperty("--scene-rotate-y");
+        signInScene.style.removeProperty("--scene-x");
+        signInScene.style.removeProperty("--scene-y");
+        signInScene.style.removeProperty("--light-x");
+        signInScene.style.removeProperty("--light-y");
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d3327">
+  <title>Calendar | Program of Works</title>
+  <link rel="stylesheet" href="review.css?v=admin-dashboard-v25">
+  <script src="api.js?v=attachments-no-count-limit" defer></script>
+  <script src="portal.js?v=calendar-navigation" defer></script>
+  <script src="calendar.js?v=live-approved-events" defer></script>
+</head>
+<body data-page="calendar">
+  <header class="site-header">
+    <div class="site-header-inner">
+      <div class="site-sidebar-brand">
+        <span class="site-logo-group">
+          <img src="montalban-seal.png?v=updated-montalban-logos" alt="">
+          <img src="montalban-gender-development.png?v=updated-montalban-logos" alt="">
+        </span>
+        <span class="site-brand-copy"><strong>Program of Works</strong></span>
+      </div>
+      <nav class="site-nav" aria-label="Program pages">
+        <a id="admin-review-link" href="review.html" hidden>
+          <svg aria-hidden="true" viewBox="0 0 20 20"><rect x="3" y="3" width="5" height="5" rx="1"/><rect x="12" y="3" width="5" height="5" rx="1"/><rect x="3" y="12" width="5" height="5" rx="1"/><rect x="12" y="12" width="5" height="5" rx="1"/></svg>
+          <span>Review Queue</span>
+        </a>
+        <a id="reviewed-link" href="reviewed.html" hidden>
+          <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 2.5h7l4 4v11H5z"/><path d="M12 2.5v4h4M8 10h5M8 13h5"/></svg>
+          <span>Program of Works</span>
+        </a>
+        <a id="add-program-link" href="index.html" hidden>
+          <svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8"/></svg>
+          <span>Add a program</span>
+        </a>
+        <a id="department-status-link" href="department.html" hidden>
+          <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 2.5h7l4 4v11H5z"/><path d="M12 2.5v4h4M8 10h5M8 13h5"/></svg>
+          <span>Program of Works</span>
+        </a>
+        <a class="is-current" id="calendar-link" href="calendar.html" aria-current="page">
+          <svg aria-hidden="true" viewBox="0 0 20 20"><rect x="3" y="4.5" width="14" height="13" rx="2"/><path d="M6.5 2.5v4M13.5 2.5v4M3 8h14M6.5 11h.01M10 11h.01M13.5 11h.01M6.5 14h.01M10 14h.01"/></svg>
+          <span>Calendar</span>
+        </a>
+      </nav>
+      <div class="site-sidebar-footer">
+        <button class="site-logout" id="logout-button" type="button">
+          <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M8 4H4v12h4M10 7l3 3-3 3M13 10H7"/></svg>
+          <span>Log out</span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="site-width site-main">
+    <section class="page-lead">
+      <div>
+        <span class="site-eyebrow">Admin workspace</span>
+        <h1>Calendar</h1>
+        <p>Browse approved programs from all departments.</p>
+      </div>
+    </section>
+    <section class="site-content calendar-content" aria-label="Programs and events calendar">
+      <div class="calendar-toolbar">
+        <button class="calendar-nav-button" id="previous-month" type="button" aria-label="Previous month">&larr; Previous</button>
+        <h2 id="calendar-month" aria-live="polite"></h2>
+        <button class="calendar-nav-button" id="next-month" type="button" aria-label="Next month">Next &rarr;</button>
+      </div>
+      <div class="calendar-scroll" tabindex="0" aria-label="Monthly calendar; scroll horizontally on small screens">
+        <div class="calendar-weekdays" aria-hidden="true">
+          <span>Monday</span><span>Tuesday</span><span>Wednesday</span><span>Thursday</span>
+          <span>Friday</span><span>Saturday</span><span>Sunday</span>
+        </div>
+        <div class="calendar-grid" id="calendar-days"></div>
+      </div>
+      <section class="calendar-agenda" aria-labelledby="calendar-agenda-heading">
+        <h2 id="calendar-agenda-heading">This month's approved programs</h2>
+        <ul class="calendar-agenda-list" id="calendar-agenda"></ul>
+      </section>
+      <p class="status" id="data-status" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+</body>
+</html>

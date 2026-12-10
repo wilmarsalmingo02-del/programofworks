@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d3327">
+  <title>Program of Works</title>
+  <link rel="stylesheet" href="review.css?v=admin-dashboard-v25">
+  <script src="api.js?v=attachments-no-count-limit" defer></script>
+  <script src="app.js?v=decision-email-notifications" defer></script>
+</head>
+<body data-page="reviewed">
+  <header class="site-header">
+    <div class="site-header-inner">
+      <div class="site-sidebar-brand">
+        <span class="site-logo-group">
+          <img src="montalban-seal.png?v=updated-montalban-logos" alt="">
+          <img src="montalban-gender-development.png?v=updated-montalban-logos" alt="">
+        </span>
+        <span class="site-brand-copy"><strong>Program of Works</strong></span>
+      </div>
+      <nav class="site-nav" aria-label="Program pages">
+        <a href="review.html">
+          <svg aria-hidden="true" viewBox="0 0 20 20"><rect x="3" y="3" width="5" height="5" rx="1"/><rect x="12" y="3" width="5" height="5" rx="1"/><rect x="3" y="12" width="5" height="5" rx="1"/><rect x="12" y="12" width="5" height="5" rx="1"/></svg>
+          <span>Review Queue</span>
+        </a>
+        <a class="is-current" href="reviewed.html" aria-current="page">
+          <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 2.5h7l4 4v11H5z"/><path d="M12 2.5v4h4M8 10h5M8 13h5"/></svg>
+          <span>Program of Works</span>
+        </a>
+        <a href="calendar.html">
+          <svg aria-hidden="true" viewBox="0 0 20 20"><rect x="3" y="4.5" width="14" height="13" rx="2"/><path d="M6.5 2.5v4M13.5 2.5v4M3 8h14M6.5 11h.01M10 11h.01M13.5 11h.01M6.5 14h.01M10 14h.01"/></svg>
+          <span>Calendar</span>
+        </a>
+      </nav>
+      <div class="site-sidebar-footer">
+        <button class="site-logout" id="logout-button" type="button">
+          <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M8 4H4v12h4M10 7l3 3-3 3M13 10H7"/></svg>
+          <span>Log out</span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="site-width site-main">
+    <section class="page-lead">
+      <div>
+        <span class="site-eyebrow">Admin workspace</span>
+        <h1>Program of Works</h1>
+        <p>Browse decisions and feedback for submissions from across municipal departments.</p>
+      </div>
+    </section>
+    <section class="reviewed-content" aria-label="Reviewed programs">
+      <div class="section-title">
+        <h2>Reviewed submissions</h2>
+      </div>
+      <div class="reviewed-tabs" role="tablist" aria-label="Program of Works actions">
+        <button class="reviewed-tab is-active" id="approved-tab" type="button" role="tab" aria-selected="true" aria-controls="approved-section" tabindex="0">
+          Approved of Works <span class="reviewed-tab-count" id="approved-count">0</span>
+        </button>
+        <button class="reviewed-tab" id="return-tab" type="button" role="tab" aria-selected="false" aria-controls="return-panel" tabindex="-1" disabled>
+          Return an Approved Works <span class="reviewed-tab-count" id="return-count">0</span>
+        </button>
+      </div>
+      <div class="reviewed-categories">
+        <section class="site-content status-section" id="approved-section" role="tabpanel" aria-labelledby="approved-tab">
+          <h3 id="approved-heading">Approved of Works</h3>
+          <ul class="entry-list" id="approved-list"></ul>
+        </section>
+        <section class="site-content return-panel" id="return-panel" role="tabpanel" aria-labelledby="return-tab" hidden>
+          <h3 id="return-heading">Return an Approved Works</h3>
+          <p class="return-panel-hint">Only approved programs can be returned to their department.</p>
+          <form id="return-form" class="entry-edit-form">
+            <div>
+              <label for="return-submission">Choose an approved program</label>
+              <select id="return-submission" name="submission_id" required>
+                <option value="" selected disabled>Select an Approved program of works</option>
+              </select>
+            </div>
+            <div>
+              <label for="return-comment">Correction instructions for the department</label>
+              <textarea id="return-comment" name="comment" maxlength="2000" placeholder="Explain what needs to be corrected" required></textarea>
+            </div>
+            <button class="save-comment" type="submit">Return selected item to sender</button>
+            <p class="review-message" id="return-status" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+      </div>
+      <p class="status" id="data-status" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+</body>
+</html>
